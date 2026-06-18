@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curador Dark — Storytelling & Vendas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;650;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-principal: #0a0a0c;
+            --bg-card: #121216;
+            --bg-input: #1a1a22;
+            --cor-borda: #2a2a35;
+            --cor-texto: #e4e4e7;
+            --cor-subtexto: #a1a1aa;
+            --cor-destaque: #d4af37; /* Dourado fosco cinematográfico */
+            --cor-destaque-hover: #f3cd57;
+            --cor-sucesso: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--cor-texto);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -1px;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        header h1 span {
+            color: var(--cor-destaque);
+            font-style: italic;
+        }
+
+        header p {
+            color: var(--cor-subtexto);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        /* Layout Grid */
+        .painel-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 850px) {
+            .painel-grid {
+                grid-template-columns: 1.2fr 1.8fr;
+            }
+        }
+
+        /* Cards Gerais */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .card-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #fff;
+            border-bottom: 1px solid var(--cor-borda);
+            padding-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Form Estilo */
+        .form-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--cor-subtexto);
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            background: var(--bg-input);
+            border: 1px solid var(--cor-borda);
+            border-radius: 6px;
+            padding: 0.8rem;
+            color: #fff;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--cor-destaque);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button.btn-principal {
+            background: var(--cor-destaque);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            padding: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        button.btn-principal:hover {
+            background: var(--cor-destaque-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Output do Roteiro */
+        .output-roteiro {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .bloco-roteiro {
+            background: var(--bg-input);
+            border-left: 3px solid var(--cor-destaque);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+        }
+
+        .bloco-roteiro h4 {
+            font-size: 0.75rem;
+            color: var(--cor-destaque);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+        }
+
+        .bloco-roteiro p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--cor-texto);
+            white-space: pre-line;
+        }
+
+        .btn-copiar {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            background: transparent;
+            border: none;
+            color: var(--cor-subtexto);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: color 0.2s;
+        }
+
+        .btn-copiar:hover {
+            color: var(--cor-destaque);
+        }
+
+        /* Tabela Histórico */
+        .tabela-container {
+            overflow-x: auto;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background: var(--bg-input);
+            padding: 1rem;
+            color: var(--cor-subtexto);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--cor-borda);
+            color: var(--cor-texto);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 650;
+        }
+
+        .status-pronto {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--cor-sucesso);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-acao {
+            background: transparent;
+            border: 1px solid var(--cor-borda);
+            color: var(--cor-subtexto);
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-acao:hover {
+            border-color: var(--cor-destaque);
+            color: var(--cor-destaque);
+        }
+
+        /* Notificação */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--cor-sucesso);
+            color: #000;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 650;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <h1>CURADOR <span>DARK</span></h1>
+            <p>Storytelling, Mentalidade & Conversão</p>
+        </header>
+
+        <div class="painel-grid">
+            
+            <!-- FORMULÁRIO DE ENVIO -->
+            <section class="card">
+                <h2 class="card-titulo">Painel de Envio</h2>
+                
+                <div class="form-grupo">
+                    <label for="obra">1. Obra (Filme / Série / Desenho)</label>
+                    <input type="text" id="obra" placeholder="Ex: Margin Call, Peaky Blinders..." required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="tema">2. Tema Predominante</label>
+                    <select id="tema">
+                        <option value="Ganância & Ilusão">Ganância & Ilusão</option>
+                        <option value="Mentalidade & Foco">Mentalidade & Foco</option>
+                        <option value="Poder & Controle">Poder & Controle</option>
+                        <option value="Escassez vs Abundância">Escassez vs Abundância</option>
+                        <option value="Estratégia & Negócios">Estratégia & Negócios</option>
+                    </select>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="descricao">3. Descrição da Cena</label>
+                    <textarea id="descricao" placeholder="Descreva brevemente o que acontece na cena e quem participa..." required></textarea>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="dialogo">4. Diálogo de Impacto (Opcional)</label>
+                    <textarea id="dialogo" placeholder="Transcreva a frase mais forte da cena se houver..."></textarea>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="oferta">5. Oferta na Bio (Sua CTA de Venda)</label>
+                    <input type="text" id="oferta" placeholder="Ex: Curso de Investimentos, Ebook de Escrita Dark..." required>
+                </div>
+
+                <button class="btn-principal" onclick="gerarRoteiro()">Gerar Roteiro Cinematográfico</button>
+            </section>
+
+            <!-- RESULTADO DO ROTEIRO -->
+            <section class="card">
+                <h2 class="card-titulo">
+                    Roteiro Gerado 
+                    <button class="btn-acao" onclick="copiarTudo()" style="font-size: 0.75rem;">Copiar Tudo</button>
+                </h2>
+                
+                <div class="output-roteiro" id="output-vazio" style="text-align: center; padding: 4rem 0; color: var(--cor-subtexto);">
+                    <p>Preencha os dados do painel de envio e clique em gerar para criar sua estrutura de storytelling.</p>
+                </div>
+
+                <div class="output-roteiro" id="output-conteudo" style="display: none;">
+                    
+                    <div class="bloco-roteiro">
+                        <h4>🎬 Fonte & Tema</h4>
+                        <p id="out-fonte"></p>
+                    </div>
+
+                    <div class="bloco-roteiro">
+                        <h4>🎯 Abertura (Gancho Viral - 2-3s)</h4>
+                        <p id="out-abertura"></p>
+                        <button class="btn-copiar" onclick="copiarTexto('out-abertura')">Copiar</button>
+                    </div>
+
+                    <div class="bloco-roteiro">
+                        <h4>🎯 Fechamento (Conexão & Compartilhamento - 3-4s)</h4>
+                        <p id="out-fechamento"></p>
+                        <button class="btn-copiar" onclick="copiarTexto('out-fechamento')">Copiar</button>
+                    </div>
+
+                    <div class="bloco-roteiro">
+                        <h4>📝 Legenda do Post (CTA de Conversão)</h4>
+                        <p id="out-legenda"></p>
+                        <button class="btn-copiar" onclick="copiarTexto('out-legenda')">Copiar</button>
+                    </div>
+
+                    <div class="bloco-roteiro">
+                        <h4>🏷️ Hashtags & Gancho Extra</h4>
+                        <p id="out-tags"></p>
+                        <button class="btn-copiar" onclick="copiarTexto('out-tags')">Copiar</button>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- PAINEL DE HISTÓRICO -->
+        <section class="card">
+            <h2 class="card-titulo">Histórico e Pipeline de Criação</h2>
+            
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Obra / Cena</th>
+                            <th>Tema</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-historico">
+                        <!-- Gerado por JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="toast" id="toast">Copiado para a área de transferência!</div>
+
+    <script>
+        // Banco de dados de estruturas reflexivas locais para simular IA
+        const padroesRoteiro = {
+            "Ganância & Ilusão": {
+                aberturas: [
+                    "Eles te ensinaram a trabalhar pelo dinheiro, enquanto quem dita o jogo o cria do nada.",
+                    "A maioria das pessoas passa a vida inteira protegendo moedas e ignorando o sistema.",
+                    "O dinheiro que você corre atrás todos os dias não passa de uma crença coletiva."
+                ],
+                fechamentos: [
+                    "Quem dita as regras do jogo nunca joga pelas regras que te ensinaram a seguir.",
+                    "O dinheiro não muda quem você é. Ele apenas remove os filtros e revela a verdade.",
+                    "A corrida dos ratos só tem um vencedor: o dono do labirinto."
+                ]
+            },
+            "Mentalidade & Foco": {
+                aberturas: [
+                    "A diferença entre quem ganha e quem assiste não está na força, mas no foco obstinado.",
+                    "Eles querem que você se sinta culpado por desejar o topo. Mas o preço do fundo é pior.",
+                    "Enquanto você busca conforto imediatista, outros constroem impérios no silêncio."
+                ],
+                fechamentos: [
+                    "A estabilidade é a maior mentira já vendida para manter você sob controle.",
+                    "Não espere que facilitem para você. No mundo real, respeito se conquista, espaço se toma.",
+                    "O preço da sua evolução custará caro. Mas o preço do arrependimento é impagável."
+                ]
+            },
+            "Poder & Controle": {
+                aberturas: [
+                    "Quem tem o controle de verdade nunca precisa gritar para mostrar que manda.",
+                    "O poder não é sobre quanto você tem no banco, mas sobre quantas opções você possui.",
+                    "Se você depende da aprovação deles para crescer, você nunca será verdadeiramente livre."
+                ],
+                fechamentos: [
+                    "Seja indispensável. Quando você é a engrenagem principal, você define o preço.",
+                    "A liberdade real começa no momento em que você pode dizer 'não' sem dar explicações.",
+                    "A mesa já está posta. Resta saber se você vai sentar nela ou limpar os pratos."
+                ]
+            },
+            "Escassez vs Abundância": {
+                aberturas: [
+                    "Romantizar a escassez é a desculpa preferida de quem desistiu de lutar pelo topo.",
+                    "Eles te disseram que o dinheiro é a raiz de todo mal. Esqueceram de falar da pobreza.",
+                    "O maior desperdício de energia é tentar economizar centavos em vez de focar em multiplicar riqueza."
+                ],
+                fechamentos: [
+                    "Não limite sua mente ao tamanho do seu bolso atual. Expanda suas ações primeiro.",
+                    "A escassez aprisiona seu potencial. A abundância liberta sua voz.",
+                    "Mude a frequência de sua mente. Quem pensa pequeno jamais atrai grandes conquistas."
+                ]
+            },
+            "Estratégia & Negócios": {
+                aberturas: [
+                    "Em um mercado barulhento, a melhor estratégia nunca é a mais óbvia.",
+                    "Grandes jogadas de negócios não acontecem sob holofotes, mas na frieza das decisões difíceis.",
+                    "Enquanto o amador reage ao vento, o estrategista altera o rumo das velas."
+                ],
+                fechamentos: [
+                    "Construa pontes onde os outros enxergam apenas abismos e muros intransponíveis.",
+                    "O sucesso em negócios é consequência direta de tolerar riscos que os fracos evitam.",
+                    "Seja o cérebro por trás de cada engrenagem, ou prepare-se para ser apenas mais uma peça."
+                ]
+            }
+        };
+
+        let historico = JSON.parse(localStorage.getItem('historico_dark')) || [
+            { id: 1, obra: 'Margin Call', tema: 'Ganância & Ilusão', status: 'Pronto' }
+        ];
+
+        // Inicializar aplicação
+        renderHistorico();
+
+        function gerarRoteiro() {
+            const obra = document.getElementById('obra').value.trim();
+            const tema = document.getElementById('tema').value;
+            const descricao = document.getElementById('descricao').value.trim();
+            const dialogo = document.getElementById('dialogo').value.trim();
+            const oferta = document.getElementById('oferta').value.trim();
+
+            if (!obra || !descricao || !oferta) {
+                alert("Por favor, preencha todos os campos obrigatórios.");
+                return;
+            }
+
+            // Selecionar ganchos dinamicamente com base no tema escolhido
+            const padrao = padroesRoteiro[tema];
+            const randomIdx = Math.floor(Math.random() * padrao.aberturas.length);
+            
+            const abertura = `"${padrao.aberturas[randomIdx]}"`;
+            const fechamento = `"${padrao.fechamentos[randomIdx]}"`;
+            
+            // Construção personalizada da legenda
+            let legenda = `A maioria passa a vida inteira presa em regras criadas para mantê-los estagnados. A cena em ${obra} mostra que o controle só pertence a quem entende a mecânica real do dinheiro.\n\nSe você quer parar de ser apenas um observador e deseja construir uma nova realidade financeira, nós preparamos um passo a passo prático.\n\n🔗 Toque no link da nossa bio e acesse: ${oferta}.`;
+            
+            if (dialogo) {
+                legenda = `"${dialogo}"\n\nEssa frase resume o que acontece quando você joga o jogo do dinheiro sob as condições dos outros. Como visto em ${obra}, o sistema recompensa apenas quem cria suas próprias oportunidades.\n\nPara sair do ciclo comum e começar a construir riqueza real, acesse o link na bio e confira nossa ferramenta sobre: ${oferta}.`;
+            }
+
+            const hashtags = `#dinheiro #mentalidadefinanceira #perfildark #storytelling #sucesso #financas #${tema.toLowerCase().replace(/[^a-z]/g, "")}`;
+            const ganchoExtra = "👉 Salve esse vídeo para se lembrar de qual lado do jogo você escolheu estar.";
+
+            // Atualizar UI
+            document.getElementById('out-fonte').innerText = `🎬 Obra: ${obra} \n🎯 Tema: ${tema}`;
+            document.getElementById('out-abertura').innerText = abertura;
+            document.getElementById('out-fechamento').innerText = fechamento;
+            document.getElementById('out-legenda').innerText = legenda;
+            document.getElementById('out-tags').innerText = `${hashtags}\n\n${ganchoExtra}`;
+
+            document.getElementById('output-vazio').style.display = 'none';
+            document.getElementById('output-conteudo').style.display = 'flex';
+
+            // Adicionar ao Histórico
+            const novoItem = {
+                id: Date.now(),
+                obra: obra,
+                tema: tema,
+                status: 'Pronto'
+            };
+            historico.unshift(novoItem);
+            localStorage.setItem('historico_dark', JSON.stringify(historico));
+            renderHistorico();
+            mostrarToast("Roteiro Criado e Salvo no Histórico!");
+        }
+
+        function renderHistorico() {
+            const tbody = document.getElementById('tabela-historico');
+            tbody.innerHTML = '';
+            historico.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${item.obra}</strong></td>
+                    <td>${item.tema}</td>
+                    <td><span class="status-badge status-pronto">${item.status}</span></td>
+                    <td>
+                        <button class="btn-acao" onclick="excluirItem(${item.id})">Excluir</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function excluirItem(id) {
+            historico = historico.filter(item => item.id !== id);
+            localStorage.setItem('historico_dark', JSON.stringify(historico));
+            renderHistorico();
+        }
+
+        function copiarTexto(idElemento) {
+            const texto = document.getElementById(idElemento).innerText;
+            navigator.clipboard.writeText(texto);
+            mostrarToast("Copiado com sucesso!");
+        }
+
+        function copiarTudo() {
+            const fonte = document.getElementById('out-fonte').innerText;
+            const abertura = document.getElementById('out-abertura').innerText;
+            const fechamento = document.getElementById('out-fechamento').innerText;
+            const legenda = document.getElementById('out-legenda').innerText;
+            const tags = document.getElementById('out-tags').innerText;
+
+            const completo = `🎬 FONTE & TEMA:\n${fonte}\n\n🚀 ABERTURA:\n${abertura}\n\n🔒 FECHAMENTO:\n${fechamento}\n\n📝 LEGENDA:\n${legenda}\n\n🏷️ EXTRA:\n${tags}`;
+            
+            navigator.clipboard.writeText(completo);
+            mostrarToast("Roteiro completo copiado!");
+        }
+
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            toast.innerText = mensagem;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
